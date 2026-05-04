@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A zero-dependency browser lab for CPS, reaction time, visual scan, and Nine Linked Rings rhythm training."
+    />
+    <title>SpeedCraft Lab</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#cps" aria-label="SpeedCraft Lab home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>
+            <strong>SpeedCraft Lab</strong>
+            <small>micro-skill benchmarks for fast hands and fast eyes</small>
+          </span>
+        </a>
+        <div class="top-actions">
+          <button class="icon-button" id="themeButton" type="button" aria-label="Toggle theme" title="Toggle theme">
+            <span aria-hidden="true">◐</span>
+          </button>
+          <button class="text-button" id="exportButton" type="button">Export card</button>
+        </div>
+      </header>
+
+      <section class="stats-grid" aria-label="Personal bests">
+        <article class="stat-tile">
+          <span>CPS</span>
+          <strong id="bestCps">0.00</strong>
+          <small>best sprint</small>
+        </article>
+        <article class="stat-tile">
+          <span>React</span>
+          <strong id="bestReact">--</strong>
+          <small>fastest ms</small>
+        </article>
+        <article class="stat-tile">
+          <span>Scan</span>
+          <strong id="bestScan">--</strong>
+          <small>target ms</small>
+        </article>
+        <article class="stat-tile">
+          <span>Rings</span>
+          <strong id="bestRings">0</strong>
+          <small>best streak</small>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <nav class="mode-rail" aria-label="Training modes">
+          <button class="mode-button active" type="button" data-mode="cps">
+            <span>CPS Sprint</span>
+            <small>click speed</small>
+          </button>
+          <button class="mode-button" type="button" data-mode="reaction">
+            <span>Reaction Duel</span>
+            <small>latency</small>
+          </button>
+          <button class="mode-button" type="button" data-mode="scan">
+            <span>Visual Scan</span>
+            <small>attention</small>
+          </button>
+          <button class="mode-button" type="button" data-mode="rings">
+            <span>Nine Rings</span>
+            <small>sequence</small>
+          </button>
+        </nav>
+
+        <section class="panel active" id="panel-cps" aria-labelledby="cpsTitle">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Benchmark</p>
+              <h1 id="cpsTitle">CPS Sprint</h1>
+            </div>
+            <div class="segmented" role="group" aria-label="Sprint duration">
+              <button class="active" type="button" data-cps-duration="5">5s</button>
+              <button type="button" data-cps-duration="10">10s</button>
+              <button type="button" data-cps-duration="30">30s</button>
+            </div>
+          </div>
+          <button class="arena cps-arena" id="cpsPad" type="button">
+            <span id="cpsStatus">Ready</span>
+            <strong id="cpsCount">0</strong>
+            <small id="cpsSubline">first click starts the sprint</small>
+          </button>
+          <div class="meter-row">
+            <div class="meter">
+              <span>Time</span>
+              <strong id="cpsTime">5.00s</strong>
+            </div>
+            <div class="meter">
+              <span>Rate</span>
+              <strong id="cpsRate">0.00 CPS</strong>
+            </div>
+            <div class="meter">
+              <span>Clicks</span>
+              <strong id="cpsClicks">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-reaction" aria-labelledby="reactionTitle">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Timing</p>
+              <h1 id="reactionTitle">Reaction Duel</h1>
+            </div>
+            <button class="text-button" id="reactionReset" type="button">Reset</button>
+          </div>
+          <button class="arena reaction-arena" id="reactionPad" type="button" data-state="idle">
+            <span id="reactionStatus">Start</span>
+            <strong id="reactionReadout">--</strong>
+            <small id="reactionSubline">watch the color shift</small>
+          </button>
+          <div class="meter-row">
+            <div class="meter">
+              <span>Latest</span>
+              <strong id="reactionLatest">--</strong>
+            </div>
+            <div class="meter">
+              <span>Median</span>
+              <strong id="reactionMedian">--</strong>
+            </div>
+            <div class="meter">
+              <span>Runs</span>
+              <strong id="reactionRuns">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-scan" aria-labelledby="scanTitle">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Perception</p>
+              <h1 id="scanTitle">Visual Scan</h1>
+            </div>
+            <div class="control-stack">
+              <label for="scanSize">Grid</label>
+              <input id="scanSize" type="range" min="5" max="10" value="7" />
+            </div>
+          </div>
+          <div class="scan-target">
+            <span>Target</span>
+            <strong id="scanTarget">A7</strong>
+            <button class="text-button" id="scanNew" type="button">New board</button>
+          </div>
+          <div class="scan-grid" id="scanGrid" aria-label="Visual scan board"></div>
+          <div class="meter-row">
+            <div class="meter">
+              <span>Latest</span>
+              <strong id="scanLatest">--</strong>
+            </div>
+            <div class="meter">
+              <span>Streak</span>
+              <strong id="scanStreak">0</strong>
+            </div>
+            <div class="meter">
+              <span>Size</span>
+              <strong id="scanSizeLabel">7x7</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-rings" aria-labelledby="ringsTitle">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Puzzle Rhythm</p>
+              <h1 id="ringsTitle">Nine Linked Rings</h1>
+            </div>
+            <button class="text-button" id="ringsReset" type="button">Reset sequence</button>
+          </div>
+          <div class="rings-board" aria-label="Nine linked rings state">
+            <div class="rings-state" id="ringsState"></div>
+            <div class="rings-controls" id="ringsControls"></div>
+          </div>
+          <div class="meter-row">
+            <div class="meter">
+              <span>Step</span>
+              <strong id="ringsStep">1 / 341</strong>
+            </div>
+            <div class="meter">
+              <span>Streak</span>
+              <strong id="ringsStreak">0</strong>
+            </div>
+            <div class="meter">
+              <span>Next</span>
+              <strong id="ringsNext">Ring --</strong>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="history-panel" aria-label="Recent training results">
+        <div class="history-head">
+          <h2>Recent Runs</h2>
+          <button class="text-button subtle" id="clearHistory" type="button">Clear</button>
+        </div>
+        <ol class="history-list" id="historyList"></ol>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

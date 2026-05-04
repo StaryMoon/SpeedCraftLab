@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SpeedCraft Lab">
+  <rect width="64" height="64" rx="12" fill="#ffffff"/>
+  <path d="M14 40c9-16 21-24 36-26-5 9-10 17-13 25 5-1 9-3 13-5-9 10-20 15-34 16 5-7 8-13 10-19-4 2-8 5-12 9z" fill="#0f8b8d"/>
+  <path d="M17 49c13-2 24-8 33-18" stroke="#d95d39" stroke-width="4" stroke-linecap="round"/>
+</svg>
