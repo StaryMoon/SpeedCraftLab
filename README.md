@@ -14,6 +14,8 @@ without accounts, builds, servers, or tracking.
 
 ![SpeedCraft Lab preview](assets/preview.png)
 
+<sub>Image source: public GitHub Pages demo screenshot, [https://starymoon.github.io/SpeedCraftLab/](https://starymoon.github.io/SpeedCraftLab/). Captured on 2026-07-02.</sub>
+
 ## What It Includes
 
 - **CPS Sprint**: 5s, 10s, and 30s click-speed benchmarks with local bests.
